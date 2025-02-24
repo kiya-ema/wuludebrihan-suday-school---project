@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>መዝሙሮች - Weldebrihan Sunday School</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <img src="images/logo.png" alt="EOTC Sunday School Logo" class="logo-img">
+        <p>ውሉደ ብርሃን</p>
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">ቀዳሚ ገጽ</a></li>
+        <li><a href="about.html">ስለ እኛ</a></li>
+        <li><a href="addis.html">ሰሞነኛ</a></li>
+        <li><a href="eduaction.html" id="edu-link">ትምህርቶች</a></li>
+        <li class="dropdown">
+          <a href="#">ዐውደ ጥበብ</a>
+          <ul class="dropdown-content">
+            <li><a href="adult.html">ዐውደ ወራዙት</a></li>
+            <li><a href="#">ዐውደ ህፃናት</a></li>
+          </ul>
+        </li>
+        <li><a href="psalms.html">መዝሙር</a></li>
+        <li><a href="contact.html">ያግኙን</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hamburger Icon for Vertical Nav -->
+  <div class="hamburger" onclick="toggleNav()">
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+  </div>
+
+  <!-- Psalm Section -->
+  <div class="psalm-container">
+    <!-- Vertical Navigation -->
+    <div class="vertical-nav" id="verticalNav">
+      <ul>
+        <li><a href="#january">የመስከረም መዝሙራት</a></li>
+        <li><a href="#february">የጥቅምት መዝሙራት</a></li>
+        <li><a href="#march">የህዳር መዝሙራት</a></li>
+        <li><a href="#april">የታህሳስ መዝሙራት</a></li>
+        <li><a href="#may">የጥር መዝሙራት</a></li>
+        <li><a href="#june">የየካቲት መዝሙራት</a></li>
+        <li><a href="#july">የመጋቢት መዝሙራት</a></li>
+        <li><a href="#august">የሚያዚያ መዝሙራት</a></li>
+        <li><a href="#september">የግንቦት መዝሙራት</a></li>
+        <li><a href="#october">የሰኔ መዝሙራት</a></li>
+        <li><a href="#november">የሐምሌ መዝሙራት</a></li>
+        <li><a href="#december">የነሐሴ መዝሙራት</a></li>
+      </ul>
+    </div>
+
+    <!-- Psalm Content -->
+    <div class="psalm-content">
+      <div id="january">
+        <h2>በቅርቡ ይጠብቁን</h2>
+        <p></p>
+      </div>
+      <div id="february">
+        <h2> </p>
+      </div>
+      <!-- Repeat for each month -->
+    </div>
+  </div>
+
+  <footer id="contact" class="footer">
+    <p>&copy; 2025 Weldebrihan Sunday School. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    function toggleNav() {
+      const nav = document.getElementById('verticalNav');
+      nav.classList.toggle('show-nav');
+    }
+  </script>
+</body>
+</html>

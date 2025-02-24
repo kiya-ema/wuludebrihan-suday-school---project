@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Weldebrihan Sunday School</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <style>
+    /* General reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+      padding: 0;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #333;
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .navbar .nav-links {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .navbar .nav-links li {
+      margin-right: 20px;
+    }
+
+    .navbar .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-size: 1.1rem;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      background-color: #fff;
+      margin: 2rem auto;
+      padding: 3rem;
+      border-radius: 10px;
+      width: 80%;
+      max-width: 1000px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-section h2 {
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+
+    .info-box {
+      text-align: center;
+      font-size: 1.2rem;
+      width: 30%;
+    }
+
+    .info-box i {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Form Styling */
+    .contact-form {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      width: 48%;
+    }
+
+    .form-group label {
+      font-size: 1.1rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      padding: 1rem;
+      font-size: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      width: 100%;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+    }
+
+    .btn {
+      padding: 1rem;
+      background-color: #333;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: background-color 0.3s;
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    .btn:hover {
+      background-color: #555;
+    }
+
+    /* Submit Message */
+    .submit-message {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #28a745;
+      display: none;
+      margin-top: 2rem;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 3rem;
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <img src="images/logo.png" alt="EOTC Sunday School Logo" class="logo-img">
+        <p>ውሉደ ብርሃን</p>
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">ቀዳሚ ገጽ</a></li>
+        <li><a href="about.html">ስለ እኛ</a></li>
+        <li><a href="contact.html">ሰሞነኛ</a></li>
+        <li><a href="eduaction.html" id="edu-link">ትምህርቶች</a></li>
+        <li class="dropdown">
+          <a href="#">ዐውደ ጥበብ</a>
+          <ul class="dropdown-content">
+            <li><a href="adult.html">ዐውደ ወራዙት</a></li>
+            <li><a href="#">ዐውደ ህፃናት</a></li>
+          </ul>
+        </li>
+        <li><a href="psalms.html">መዝሙር</a></li>
+        <li><a href="contact.html">ያግኙን</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <h2>ያግኙን</h2>
+    <p>ከእርስዎ መስማት እንፈልጋለን! ከእኛ ጋር ለመገናኘት እባክዎ ከዚህ በታች ያለውን ቅጽ ይጠቀሙ።</p>
+
+    <!-- Contact Information -->
+    <div class="contact-info">
+      <div class="info-box">
+        <i class="fas fa-phone-alt"></i>
+        <p>Phone: +251 911 123456</p>
+      </div>
+      <div class="info-box">
+        <i class="fas fa-envelope"></i>
+        <p>Email: info@weldebrihan.org</p>
+      </div>
+      <div class="info-box">
+        <i class="fas fa-map-marker-alt"></i>
+        <p>Location: Addis Ababa, Ethiopia</p>
+      </div>
+    </div>
+
+    <!-- Form Section -->
+    <form class="contact-form" action="/school/contact.php" method="POST" id="contactForm">
+      <div class="form-group">
+          <label for="name">ሙሉ ስም</label>
+          <input type="text" id="name" name="name" placeholder="የእርስዎ ስም" required>
+      </div>
+      <div class="form-group">
+          <label for="email">ኢሜል</label>
+          <input type="email" id="email" name="email" placeholder="የእርስዎ ኢሜል" required>
+      </div>
+      <div class="form-group" style="width: 100%;">
+          <label for="message">መልዕክት</label>
+          <textarea id="message" name="message" rows="5" placeholder="የእርስዎ መልዕክት" required></textarea>
+      </div>
+      <button type="submit" class="btn">ይላኩ</button>
+    </form>
+    
+    <!-- Submit Message -->
+    <div id="submitMessage" class="submit-message" style="display: none;"></div>
+    
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+      <p>&copy; 2025 Weldebrihan Sunday School. All Rights Reserved.</p>
+    </footer>
+    
+    <!-- JavaScript for handling form submission -->
+    <script>
+      document.getElementById('contactForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Prevent form from reloading the page
+    
+        var formData = new FormData(this); // Get form data
+    
+        // Send form data to PHP using fetch API
+        fetch('/school/contact.php', {  // Correct path to the PHP file
+          method: 'POST',
+          body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+          // Hide the form after successful submission
+          document.querySelector('.contact-form').style.display = 'none'; 
+          
+          // Display the response message
+          const messageElement = document.getElementById('submitMessage');
+          messageElement.style.display = 'block'; // Show message section
+          messageElement.innerHTML = data.message; // Show response message based on PHP return
+          
+          // Success/Fail color handling
+          if (data.status === 'success') {
+            messageElement.style.color = '#28a745'; // Green for success
+          } else {
+            messageElement.style.color = '#ff0000'; // Red for error
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          document.getElementById('submitMessage').innerHTML = "An error occurred, please try again.";
+        });
+      });
+    </script>
+    

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weldebrihan Sunday School</title>
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <script src="https://kit.fontawesome.com/a076d05399.js"></script> <!-- Add Font Awesome -->
+<script src="script.js"></script> <!-- Ensure this is linked to your JavaScript file -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <img src="images/logo.png" alt="EOTC Sunday School Logo" class="logo-img">
+        <p>ውሉደ ብርሃን</p>
+      </div>
+      <!-- Hamburger Icon -->
+      <div class="menu-icon" id="menu-icon">
+        <i class="fas fa-bars"></i>
+      </div>
+      <!-- Navigation Links -->
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">ቀዳሚ ገጽ</a></li>
+        <li><a href="about.html">ስለ እኛ</a></li>
+        <li><a href="addis.html">ሰሞነኛ</a></li>
+        <li><a href="eduaction.html" id="edu-link">ትምህርቶች</a></li>
+        <li class="dropdown">
+          <a href="#">ዐውደ ጥበብ</a>
+          <ul class="dropdown-content">
+            <li><a href="adult.html">ዐውደ ወራዙት</a></li>
+            <li><a href="#">ዐውደ ህፃናት</a></li>
+          </ul>
+        </li>
+        <li><a href="psalms.html">መዝሙር</a></li>
+        <li><a href="contact.html">ያግኙን</a></li>
+      </ul>
+    </div>
+  </nav>
+  
+  
+  <p class="centered-text"><b>እንኳን ወደ ዉሉደ ብርሃን ሰንበት ትምህርት ቤት በደህና መጡ</b></p>
+
+  <!-- Photo and Notes Slider -->
+  <section class="slider-section">
+    <div class="swiper-container">
+      <p class="centered-text"><b>ሰሞነኛ</b></p>
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <img src="images/korontos.jpg" alt="Photo 1" />
+          <p>የዐቢይ ጾም ሳምንታት ስያሜ እና ፍችዎቻቸው</p>
+          <a href="addis.html" class="more-read">የበለጠ ለማንበብ</a>
+        </div>
+        <div class="swiper-slide">
+          <img src="images/korontos.jpg" alt="Photo 2" />
+          <p>የዐቢይ ጾም ሳምንታት ስያሜ እና ፍችዎቻቸው</p>
+          <a href="addis.html" class="more-read">የበለጠ ለማንበብ</a>
+        </div>
+        <div class="swiper-slide">
+          <img src="images/korontos.jpg" alt="Photo 3" />
+          <p>የዐቢይ ጾም ሳምንታት ስያሜ እና ፍችዎቻቸው</p>
+          <a href="addis.html" class="more-read">የበለጠ ለማንበብ</a>
+        </div>
+      </div>
+      <!-- Pagination and navigation buttons -->
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+    </div>
+  </section>
+  
+  <section class="side-side-selection">
+    <!-- Weekly Program Box -->
+    <style>
+      /* Two-column list design */
+      .program-list {
+          column-count: 2;
+          column-gap: 40px; /* Adjust the gap between the columns */
+          list-style-type: none;
+          padding: 0;
+      }
+
+      .program-item {
+          padding: 5px 0;
+          break-inside: avoid; /* Ensures items don’t break between columns */
+      }
+
+      .section-header {
+          text-align: center;
+          margin-bottom: 20px;
+      }
+
+      .program-box-container {
+          max-width: 800px;
+          margin: auto;
+      }
+
+      .program-box {
+          padding: 10px;
+      }
+  </style>
+  <title>Program Lists</title>
+</head>
+<body>
+
+<!-- First Section: 2017 Monthly Events -->
+<div class="program-box-container">
+  <h4 class="section-header">የ2017 ወርሃዊ የጽዋ መርሃ ግብር</h4>
+  <ul class="program-list">
+      <li class="program-item">መስከረም 12</li>
+      <li class="program-item">ጥቅምት 10</li>
+      <li class="program-item">ህዳር 8</li>
+      <li class="program-item">ታህሳስ 13</li>
+      <li class="program-item">ጥር 18</li>
+      <li class="program-item">የካቲት 9</li>
+      <li class="program-item">መጋቢት 14</li>
+      <li class="program-item">ሚያዚያ 12</li>
+      <li class="program-item">ግንቦት 10</li>
+      <li class="program-item">ሰኔ 8</li>
+      <li class="program-item">ሐምሌ 13</li>
+      <li class="program-item">ነሐሴ 11</li>
+  </ul>
+</div>
+
+<!-- Second Section: Weekly Programs -->
+<div class="program-box-container">
+  <h4 class="section-header">የሳምንቱ ፕሮግራሞች</h4>
+  <div class="program-box">
+      <ul class="program-list">
+          <li class="program-item"><strong>ሰኞ</strong>: መዝሙር ጥናት</li>
+          <li class="program-item"><strong>ማክሰኞ</strong>: መዝሙር ጥናት</li>
+          <li class="program-item"><strong>ሐሙስ</strong>: መዝሙር ጥናት</li>
+          <li class="program-item"><strong>አርብ</strong>: ጸሎት</li>
+          <li class="program-item"><strong>ቅዳሜ</strong>: ትምህርት</li>
+          <li class="program-item"><strong>እሑድ</strong>: ትምህርት</li>
+      </ul>
+  </div>
+</div>
+
+  
+    
+  </section>
+  
+
+  <!-- New Section with Circular Images and Notes -->
+<section class="image-notes-section">
+  <div class="image-notes-wrapper">
+    <div class="image-container">
+      <img src="images/church 5.jpg" alt="Church 1" class="circular-image">
+    </div>
+    <p ><b>በደብራችን የሚከበሩ ዓመታዊ የንግስ በዓላት</b></p>
+    <div class="notes-container">
+      <ul class="animated-notes">
+        <li>ጥቅምት 14: አቢነ አረጋዊ</li>           
+        <li>ህዳር 7: ቅድስት ሥላሴ</li>            
+        <li>ታህሳስ 19:ቅዱስ ገብርኤል</li>          
+        <li>ጥር 7: ቅድስት ሥላሴ</li> 
+        <li> ግንቦት 1፡ ልደታ ለማርያም</li>           
+      </ul>
+    </div>
+    <div class="notes-container">
+      <ul class="animated-notes">
+      <li>ሐምሌ 7፡ ቅድስት ሥላሴ</li>
+      <li>ሐምሌ 19: ቅዱስ ገብርኤል</li>
+      <li>ነሐሴ 16: ዕርገታ ለማርያም</li>
+      <li>ሚያዚያ 23: ቅዱስ ጊዮርጊስ</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- Purpose, Mission, and Vision Section -->
+<section class="purpose-mission-vision">
+  <div class="container">
+    <div class="pmv-content">
+      <!-- Purpose -->
+      <div class="pmv-box purpose">
+        <h3><b>ርእይ</b></h3>
+        <p>የኦርቶዶክስ ተዋህዶ ቤተ ክርስቲያን እምነት ሥርዓትና ትውፊት ተጠብቆ በሃይማኖትና በሥነ ምግባር የታነፀ ትውልድ ማፍራት::</p>
+      </div>
+
+      <!-- Mission -->
+      <div class="pmv-box mission">
+        <h3><b>ተልዕኮ</b></h3>
+        <p>ሂዱና አሕዛብን ሁሉ በአብ በወልድና በመንፈስ ቅዱስ ስም እያጠመቃችኋቸው ያዘዛኋችሁንም ሁሉ እያስተማራችኋቸው ደቀ መዛሙርት አድርጓቸው ባለው አምላካዊ ቃል መሰረት ወንጌልን አመቺ በሆነ መንገድ ሁሉ ለመላው ዓለም መስበክ፡፡</p>
+      </div>
+
+      <!-- Vision -->
+      <div class="pmv-box vision">
+        <h3><b>ዓላማ</b></h3>
+        <p>ያላመኑትን በማስተማር ያመኑትን በሃይማኖትና በምግባር በማጽናት የሰው ልጆች የእግዚአብሔርን መንግስት እንዲወርሱ ማብቃት ::</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+  <script src="scripts.js"></script>
+
+  <footer id="contact" class="footer" >
+    <style>.container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }</style>
+    <div class="container">
+      <h2>ያግኙን</h2>
+      <div class="social-icons">
+        <a href="https://t.me/weludebirhane" class="social-icon telegram" target="_blank">
+          <i class="fab fa-telegram-plane"></i>
+        </a>
+        <a href="https://www.facebook.com/1880533115515403/posts/2831103630458342/?app=fbl" class="social-icon facebook" target="_blank">
+          <i class="fab fa-facebook"></i>
+        </a>
+        <a href="https://youtu.be/542fdWtDH3c" class="social-icon youtube" target="_blank">
+          <i class="fab fa-youtube"></i>
+        </a>
+        <a href="tel:+25191849032" class="social-icon phone">
+          <i class="fas fa-phone"></i>
+        </a>
+        <a href="mailto:seshete341@gmail.com" class="social-icon email">
+          <i class="fas fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+    <p>&copy; 2025 Weldebrihan Sunday School. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Responsive Navigation Script -->
+  <script>
+    const menuIcon = document.getElementById('menu-icon');
+    const navLinks = document.getElementById('nav-links');
+
+    menuIcon.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>
