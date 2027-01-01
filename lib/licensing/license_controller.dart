@@ -60,6 +60,7 @@ class LicenseController extends ChangeNotifier {
   bool _clockTampered = false;
   Timer? _ticker;
   bool _reverifying = false;
+  DateTime? _lastReverifyAttempt;
 
   LicenseState get state => _state;
   bool get isLocked => _state == LicenseState.locked;
@@ -131,11 +132,25 @@ class LicenseController extends ChangeNotifier {
   void _syncTicker() {
     final needsTicker = _state == LicenseState.trial || _state == LicenseState.licensed;
     if (needsTicker && _ticker == null) {
-      _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _evaluate());
+      _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
+        _evaluate();
+        _maybeReverifyWhileRunning();
+      });
     } else if (!needsTicker) {
       _ticker?.cancel();
       _ticker = null;
     }
+  }
+
+  /// Keeps long-running sessions online-verified so the receipt is renewed
+  /// before it expires (at most one attempt per hour).
+  void _maybeReverifyWhileRunning() {
+    if (_state != LicenseState.licensed) return;
+    final now = _clock();
+    final last = _lastReverifyAttempt;
+    if (last != null && now.difference(last).abs() < const Duration(hours: 1)) return;
+    _lastReverifyAttempt = now;
+    unawaited(_maybeReverify());
   }
 
   void _recordLastSeen(DateTime now) {
