@@ -62,6 +62,9 @@ def test_question_submission_is_moderated(db, connect_as):
         anon.execute("insert into public.questions (question, status) values ('fake approved?', 'approved')")
     db.execute("update public.questions set status = 'approved', answer = 'መልስ' where asker_name = 'ዮሐንስ'")
     assert anon.execute("select count(*) from public.questions").fetchone()[0] == 1
+    assert anon.execute("select question, answer from public.questions").fetchone()[1] == "መልስ"
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        anon.execute("select asker_name from public.questions")
 
 
 def test_anon_reads_only_published_content(db, connect_as):

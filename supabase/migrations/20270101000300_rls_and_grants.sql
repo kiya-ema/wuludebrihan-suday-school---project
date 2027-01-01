@@ -52,10 +52,14 @@ drop policy if exists notices_admin_write on public.notices;
 create policy notices_admin_write on public.notices
   for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
--- Questions: anyone may submit a pending question; only approved ones are public.
+-- Questions: anyone may submit a pending question; only approved ones are
+-- public (without the submitter's name); admins read the full queue.
 drop policy if exists questions_public_read on public.questions;
 create policy questions_public_read on public.questions
-  for select to anon, authenticated using (status = 'approved' or public.is_admin());
+  for select to anon using (status = 'approved');
+drop policy if exists questions_admin_read on public.questions;
+create policy questions_admin_read on public.questions
+  for select to authenticated using (public.is_admin());
 drop policy if exists questions_public_submit on public.questions;
 create policy questions_public_submit on public.questions
   for insert to anon, authenticated
@@ -77,7 +81,9 @@ create policy content_packs_admin_write on public.content_packs
 
 -- Table privileges (RLS still applies on top).
 revoke all on all tables in schema public from anon, authenticated;
-grant select on public.app_settings, public.notices, public.questions, public.content_packs to anon, authenticated;
+grant select on public.app_settings, public.notices, public.content_packs to anon, authenticated;
+grant select (id, question, category, status, answer, answered_at, created_at) on public.questions to anon;
+grant select on public.questions to authenticated;
 grant insert (question, asker_name, category) on public.questions to anon, authenticated;
 grant select on public.admin_users, public.app_licenses, public.device_reset_requests,
                 public.payment_events, public.activation_attempts, public.admin_audit to authenticated;
