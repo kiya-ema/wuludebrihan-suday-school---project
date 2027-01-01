@@ -60,7 +60,9 @@ class _ContentQueryState<T> extends State<ContentQuery<T>> {
           if (snapshot.hasError) {
             return const EmptyState(icon: Icons.error_outline, message: 'ይዘቱን መጫን አልተቻለም።');
           }
-          if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const Center(child: CircularProgressIndicator());
+          }
           return widget.builder(context, snapshot.data as T);
         },
       );
