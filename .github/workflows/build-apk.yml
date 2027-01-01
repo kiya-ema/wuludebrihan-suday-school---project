@@ -1,0 +1,221 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      trial_seconds:
+        description: "Trial length in seconds (QA only; production is 60)"
+        default: "60"
+      disable_lock:
+        description: "QA: never lock the app"
+        type: boolean
+        default: false
+      reset_trial:
+        description: "QA: restart the trial on every launch + show reset button"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+env:
+  FLUTTER_VERSION: "3.50.4"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  backend:
+    name: Backend tests (Postgres + Edge Functions)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: SQL migrations, RLS and activate_license concurrency tests
+        env:
+          PGHOST: localhost
+          PGPORT: "5432"
+          PGUSER: postgres
+          PGPASSWORD: postgres
+        run: |
+          pip install "psycopg[binary]==3.2.*" "pytest==8.*"
+          pytest -q supabase/tests
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Edge Function type-check + tests
+        working-directory: supabase/functions
+        run: |
+          deno check */index.ts tests/*.ts
+          deno test --allow-read tests/
+
+  build:
+    name: Analyze, test and build signed split-ABI APKs
+    needs: backend
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # GitHub Release on v* tags
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: System SQLite with FTS4 for host-side DB tests
+        run: sudo apt-get update -q && sudo apt-get install -y -q libsqlite3-dev
+
+      - name: Vendor + verify Ethiopic fonts
+        run: tools/fetch_fonts.sh
+
+      - name: Content pipeline tests
+        run: python -m unittest discover -s tools -p 'test_*.py' -v
+
+      - name: Build offline content DB
+        id: content
+        run: |
+          python tools/build_db.py --pack-manifest build/content-pack.json
+          echo "sha256=$(sha256sum assets/db/wuludebrihan.db | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: flutter pub get
+        run: flutter pub get
+
+      - name: flutter analyze
+        run: flutter analyze
+
+      - name: Unit, DB and widget tests
+        run: flutter test
+
+      - name: Resolve version
+        id: version
+        run: |
+          name="$(grep -E '^version:' pubspec.yaml | sed -E 's/version: *([^+]+).*/\1/')"
+          if [[ "$GITHUB_REF" == refs/tags/v* && "${GITHUB_REF_NAME#v}" != "$name" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match pubspec version $name"; exit 1
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "build=${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+
+      - name: Configure release signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEY_PROPERTIES_B64: ${{ secrets.ANDROID_KEY_PROPERTIES_B64 }}
+        run: |
+          if [[ -n "$ANDROID_KEYSTORE_BASE64" && -n "$ANDROID_KEY_PROPERTIES_B64" ]]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/upload-keystore.jks
+            echo "$ANDROID_KEY_PROPERTIES_B64" | base64 -d > android/key.properties
+            echo "Release keystore configured."
+          elif [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "::error::Release tags require ANDROID_KEYSTORE_BASE64 and ANDROID_KEY_PROPERTIES_B64 secrets."; exit 1
+          else
+            echo "::warning::No release keystore secrets; APKs are signed with the debug key (testing only)."
+          fi
+
+      - name: Write dart defines
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          CHAPA_PUBLIC_KEY: ${{ secrets.CHAPA_PUBLIC_KEY }}
+          LICENSE_PUBLIC_KEY: ${{ secrets.LICENSE_PUBLIC_KEY }}
+          TELEGRAM_CHANNEL_URL: ${{ vars.TELEGRAM_CHANNEL_URL }}
+          CONTENT_DB_SHA256: ${{ steps.content.outputs.sha256 }}
+          APP_VERSION: ${{ steps.version.outputs.name }}
+          APP_BUILD: ${{ steps.version.outputs.build }}
+          # QA overrides only apply to manual runs (never to main or tags).
+          TRIAL_SECONDS: ${{ github.event_name == 'workflow_dispatch' && inputs.trial_seconds || '60' }}
+          QA_DISABLE_LOCK: ${{ github.event_name == 'workflow_dispatch' && inputs.disable_lock || false }}
+          QA_RESET_TRIAL: ${{ github.event_name == 'workflow_dispatch' && inputs.reset_trial || false }}
+        run: |
+          python - <<'PY'
+          import json, os
+          keys = ["SUPABASE_URL", "SUPABASE_ANON_KEY", "CHAPA_PUBLIC_KEY", "LICENSE_PUBLIC_KEY",
+                  "TELEGRAM_CHANNEL_URL", "CONTENT_DB_SHA256", "APP_VERSION", "APP_BUILD",
+                  "TRIAL_SECONDS", "QA_DISABLE_LOCK", "QA_RESET_TRIAL"]
+          defines = {k: os.environ.get(k, "") for k in keys if os.environ.get(k)}
+          int(defines.get("TRIAL_SECONDS", "60"))  # fail fast on bad input
+          os.makedirs("build", exist_ok=True)
+          json.dump(defines, open("build/dart_defines.json", "w"))
+          missing = [k for k in keys[:4] if k not in defines]
+          if missing:
+              print("::warning::Missing secrets (app will run offline/unconfigured): " + ", ".join(missing))
+          PY
+
+      - name: Build release APKs (split per ABI, obfuscated)
+        run: |
+          flutter build apk --release --split-per-abi \
+            --obfuscate --split-debug-info=build/debug-info \
+            --dart-define-from-file=build/dart_defines.json \
+            --build-name=${{ steps.version.outputs.name }} \
+            --build-number=${{ steps.version.outputs.build }}
+
+      - name: Rename APKs + checksums
+        id: dist
+        run: |
+          mkdir -p dist
+          suffix=""
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && ( "${{ inputs.trial_seconds }}" != "60" || "${{ inputs.disable_lock }}" == "true" || "${{ inputs.reset_trial }}" == "true" ) ]]; then
+            suffix="-qa"
+          fi
+          for apk in build/app/outputs/flutter-apk/app-*-release.apk; do
+            abi="$(basename "$apk" | sed -E 's/app-(.*)-release.apk/\1/')"
+            cp "$apk" "dist/wuludebrihan-v${{ steps.version.outputs.name }}${suffix}-${abi}.apk"
+          done
+          cp build/content-pack.json dist/
+          (cd dist && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          echo "suffix=$suffix" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wuludebrihan-apks-v${{ steps.version.outputs.name }}${{ steps.dist.outputs.suffix }}-${{ github.run_number }}
+          path: dist/
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: debug-symbols-${{ github.run_number }}
+          path: build/debug-info/
+          retention-days: 90
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: content-db-${{ github.run_number }}
+          path: |
+            assets/db/wuludebrihan.db
+            build/content-pack.json
+          retention-days: 30
+
+      - name: GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.apk
+            dist/SHA256SUMS.txt
+          generate_release_notes: true

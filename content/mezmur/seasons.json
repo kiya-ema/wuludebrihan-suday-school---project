@@ -1,0 +1,13 @@
+{"seasons": [
+ {"id": "meskel", "name_am": "መስቀል", "name_en": "Meskel"},
+ {"id": "genna", "name_am": "ገና (ልደት)", "name_en": "Genna"},
+ {"id": "timkat", "name_am": "ጥምቀት", "name_en": "Timkat"},
+ {"id": "tsome_nebiyat", "name_am": "ጾመ ነቢያት", "name_en": "Tsome Nebiyat"},
+ {"id": "abiy_tsom", "name_am": "ዐቢይ ጾም", "name_en": "Abiy Tsom"},
+ {"id": "debre_zeit", "name_am": "ደብረ ዘይት", "name_en": "Debre Zeit"},
+ {"id": "siklet", "name_am": "ስቅለት", "name_en": "Siklet"},
+ {"id": "tinsae", "name_am": "ትንሣኤ", "name_en": "Tinsae"},
+ {"id": "senie", "name_am": "ሰኔ (ጾመ ሐዋርያት)", "name_en": "Senie"},
+ {"id": "saints", "name_am": "የቅዱሳን በዓላት", "name_en": "Saint feasts"},
+ {"id": "general", "name_am": "ዘወትር", "name_en": "General"}
+]}

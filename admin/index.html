@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ውሉደ ብርሃን · Admin</title>
+<!--
+  Minimal admin console. Static file: open it from GitHub Pages or any static host.
+  Sign in with a Supabase Auth user listed in public.admin_users.
+  Every action is enforced server-side by RLS / is_admin() — this page holds no secrets.
+-->
+<style>
+  :root { --brown:#8B572A; --deep:#6F4325; --gold:#C69A45; --cream:#F8F4EA; --beige:#EFE5D2;
+          --white:#FFFFFF; --navy:#243247; --muted:#64748B; --ok:#27845A; --warn:#D69E35; --bad:#C64B45; --border:#E7DDCC; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Noto Sans Ethiopic","Abyssinica SIL",system-ui,sans-serif; background:var(--cream); color:var(--navy); }
+  header { background:var(--brown); color:var(--white); padding:14px 20px; display:flex; justify-content:space-between; align-items:center; }
+  header h1 { margin:0; font-size:20px; }
+  main { max-width:1000px; margin:0 auto; padding:16px; }
+  section { background:var(--white); border:1px solid var(--border); border-radius:16px; padding:16px; margin-bottom:16px; }
+  h2 { color:var(--deep); font-size:17px; margin:0 0 12px; border-left:4px solid var(--gold); padding-left:8px; }
+  input, textarea, select { width:100%; padding:10px; border:1px solid var(--border); border-radius:10px; font:inherit; margin:4px 0 10px; background:var(--white); }
+  button { background:var(--brown); color:var(--white); border:0; border-radius:10px; padding:9px 14px; font:inherit; cursor:pointer; margin:2px; }
+  button:hover { background:var(--deep); }
+  button.secondary { background:var(--beige); color:var(--deep); border:1px solid var(--gold); }
+  button.danger { background:var(--bad); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; } .row > * { flex:1; min-width:180px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  .pill { padding:2px 8px; border-radius:12px; font-size:12px; background:var(--beige); }
+  .paid { background:#27845A22; color:var(--ok); } .pending { background:#D69E3522; } .revoked { background:#C64B4522; color:var(--bad); }
+  #toast { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:var(--navy); color:var(--white); padding:10px 16px; border-radius:10px; display:none; }
+  .hidden { display:none; }
+  nav button { background:var(--beige); color:var(--deep); } nav button.active { background:var(--gold); color:var(--white); }
+  code { background:var(--beige); padding:1px 5px; border-radius:6px; }
+</style>
+</head>
+<body>
+<header><h1>ውሉደ ብርሃን · አስተዳዳሪ</h1><span id="who"></span></header>
+<main>
+  <section id="login">
+    <h2>መግቢያ</h2>
+    <div class="row">
+      <div><label>Supabase URL</label><input id="url" placeholder="https://xxxx.supabase.co"></div>
+      <div><label>Anon / publishable key</label><input id="anon" placeholder="eyJ..."></div>
+    </div>
+    <div class="row">
+      <div><label>Email</label><input id="email" type="email"></div>
+      <div><label>Password</label><input id="password" type="password"></div>
+    </div>
+    <button id="signin">ግባ</button>
+  </section>
+
+  <div id="app" class="hidden">
+    <nav class="row" style="margin-bottom:12px">
+      <button data-tab="licenses" class="active">ፈቃዶች</button>
+      <button data-tab="resets">የስልክ ማስተላለፍ</button>
+      <button data-tab="questions">ጥያቄዎች</button>
+      <button data-tab="notices">ማስታወቂያዎች</button>
+      <button data-tab="packs">የይዘት ጥቅሎች</button>
+    </nav>
+
+    <div data-panel="licenses">
+      <section>
+        <h2>በእጅ ክፍያ (ደረሰኝ) — አዲስ የማግበሪያ ኮድ</h2>
+        <div class="row">
+          <div><input id="mc-phone" placeholder="ስልክ (አማራጭ)"></div>
+          <div><input id="mc-amount" placeholder="መጠን (ብር)" type="number"></div>
+          <div><input id="mc-note" placeholder="ደረሰኝ ቁጥር / ማስታወሻ"></div>
+        </div>
+        <button id="mc-create">ኮድ ፍጠር</button> <strong id="mc-result"></strong>
+      </section>
+      <section>
+        <h2>ፈቃድ ፈልግ</h2>
+        <div class="row"><div><input id="lic-q" placeholder="ኮድ፣ tx_ref ወይም ስልክ"></div><div style="flex:0"><button id="lic-search">ፈልግ</button></div></div>
+        <table><thead><tr><th>ኮድ</th><th>ሁኔታ</th><th>ስልክ</th><th>መሣሪያ</th><th>ቀን</th><th></th></tr></thead><tbody id="lic-rows"></tbody></table>
+      </section>
+    </div>
+
+    <div data-panel="resets" class="hidden">
+      <section><h2>የስልክ ማስተላለፍ ጥያቄዎች</h2>
+        <table><thead><tr><th>ኮድ</th><th>አዲስ መሣሪያ</th><th>ምክንያት</th><th>ቀን</th><th></th></tr></thead><tbody id="reset-rows"></tbody></table>
+      </section>
+    </div>
+
+    <div data-panel="questions" class="hidden">
+      <section><h2>የምእመናን ጥያቄዎች (በሰው የሚመለሱ)</h2><div id="q-list"></div></section>
+    </div>
+
+    <div data-panel="notices" class="hidden">
+      <section><h2>አዲስ ማስታወቂያ</h2>
+        <input id="n-title" placeholder="ርዕስ"><textarea id="n-body" rows="4" placeholder="መልእክት"></textarea>
+        <input id="n-link" placeholder="ሊንክ (አማራጭ፣ ለምሳሌ የቴሌግራም ፖስት)">
+        <button id="n-create">አትም</button>
+      </section>
+      <section><h2>ማስታወቂያዎች</h2><table><tbody id="n-rows"></tbody></table></section>
+    </div>
+
+    <div data-panel="packs" class="hidden">
+      <section><h2>የይዘት ጥቅል አትም (ያለ APK ዝመና)</h2>
+        <p>1) ከ GitHub Actions <code>content-db-*</code> artifact ያውርዱ። 2) <code>wuludebrihan.db</code>ን ወደ <code>content-packs</code> bucket ይስቀሉ።
+        3) ከ <code>content-pack.json</code> ያለውን <code>version</code> እና <code>sha256</code> እዚህ ያስገቡ።</p>
+        <div class="row">
+          <div><input id="p-version" type="number" placeholder="version"></div>
+          <div><input id="p-minbuild" type="number" placeholder="min_app_build" value="1"></div>
+        </div>
+        <input id="p-title" placeholder="ርዕስ"><input id="p-url" placeholder="Public download URL">
+        <input id="p-sha" placeholder="sha256"><input id="p-size" type="number" placeholder="size_bytes">
+        <button id="p-file-btn" class="secondary">ፋይል ምረጥ እና ስቀል</button><input id="p-file" type="file" class="hidden">
+        <button id="p-create">አትም</button>
+      </section>
+      <section><h2>የታተሙ ጥቅሎች</h2><table><tbody id="p-rows"></tbody></table></section>
+    </div>
+  </div>
+</main>
+<div id="toast"></div>
+
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const toast = (msg) => { const t = $("toast"); t.textContent = msg; t.style.display = "block"; setTimeout(() => (t.style.display = "none"), 3500); };
+let sb;
+
+$("url").value = localStorage.getItem("wb.url") ?? "";
+$("anon").value = localStorage.getItem("wb.anon") ?? "";
+
+async function call(promise) {
+  const { data, error } = await promise;
+  if (error) { toast("ስህተት: " + error.message); throw error; }
+  return data;
+}
+
+$("signin").onclick = async () => {
+  localStorage.setItem("wb.url", $("url").value.trim());
+  localStorage.setItem("wb.anon", $("anon").value.trim());
+  sb = createClient($("url").value.trim(), $("anon").value.trim());
+  await call(sb.auth.signInWithPassword({ email: $("email").value, password: $("password").value }));
+  const isAdmin = await call(sb.rpc("is_admin"));
+  if (!isAdmin) { toast("ይህ ተጠቃሚ አስተዳዳሪ አይደለም (admin_users)"); return; }
+  $("who").textContent = $("email").value;
+  $("login").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  loadResets(); loadQuestions(); loadNotices(); loadPacks();
+};
+
+document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => {
+  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("active", x === b));
+  document.querySelectorAll("[data-panel]").forEach((p) => p.classList.toggle("hidden", p.dataset.panel !== b.dataset.tab));
+}));
+
+// Licenses -------------------------------------------------------------
+$("mc-create").onclick = async () => {
+  const r = await call(sb.rpc("admin_create_manual_code", {
+    p_phone: $("mc-phone").value || null,
+    p_amount: $("mc-amount").value ? Number($("mc-amount").value) : null,
+    p_note: $("mc-note").value || null,
+  }));
+  $("mc-result").textContent = r.activation_code;
+  toast("ኮድ ተፈጥሯል: " + r.activation_code);
+};
+
+async function searchLicenses() {
+  const q = $("lic-q").value.trim().replace(/[,()*%\\]/g, "");
+  let query = sb.from("app_licenses").select("*").order("created_at", { ascending: false }).limit(50);
+  if (q) query = query.or(`phone_or_code.ilike.%${q}%,tx_ref.ilike.%${q}%,phone.ilike.%${q}%`);
+  const rows = await call(query);
+  $("lic-rows").innerHTML = rows.map((l) => `<tr>
+    <td><code>${esc(l.phone_or_code)}</code><br><small>${esc(l.tx_ref)}</small></td>
+    <td><span class="pill ${esc(l.status)}">${esc(l.status)}</span><br><small>${esc(l.source)}</small></td>
+    <td>${esc(l.phone)}</td><td><small>${esc(l.device_id ?? "—")}</small></td>
+    <td><small>${esc(new Date(l.created_at).toLocaleString())}</small></td>
+    <td>
+      <button data-act="paid" data-code="${esc(l.phone_or_code)}">ተከፍሏል</button>
+      <button class="secondary" data-act="reset" data-code="${esc(l.phone_or_code)}">መሣሪያ አጽዳ</button>
+      <button class="danger" data-act="revoke" data-code="${esc(l.phone_or_code)}">ሰርዝ</button>
+    </td></tr>`).join("");
+}
+$("lic-search").onclick = searchLicenses;
+$("lic-rows").onclick = async (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const code = b.dataset.code;
+  if (b.dataset.act === "paid") await call(sb.rpc("admin_mark_paid", { p_code: code, p_note: "admin console" }));
+  if (b.dataset.act === "reset" && confirm(`${code}: የመሣሪያ ትስስር ይጽዳ?`)) await call(sb.rpc("admin_reset_device", { p_code: code, p_reason: "admin console" }));
+  if (b.dataset.act === "revoke" && confirm(`${code}: ፈቃዱ ይሰረዝ?`)) await call(sb.rpc("admin_revoke_license", { p_code: code, p_reason: "admin console" }));
+  toast("ተፈጽሟል"); searchLicenses();
+};
+
+// Device reset requests -----------------------------------------------
+async function loadResets() {
+  const rows = await call(sb.from("device_reset_requests").select("*, app_licenses(phone_or_code)").eq("status", "pending").order("created_at"));
+  $("reset-rows").innerHTML = rows.map((r) => `<tr>
+    <td><code>${esc(r.app_licenses?.phone_or_code)}</code></td><td><small>${esc(r.new_device_id)}</small></td>
+    <td>${esc(r.reason)}</td><td><small>${esc(new Date(r.created_at).toLocaleString())}</small></td>
+    <td><button data-id="${esc(r.id)}" data-ok="1">አጽድቅ</button><button class="danger" data-id="${esc(r.id)}" data-ok="0">ውድቅ</button></td></tr>`).join("") || "<tr><td>ምንም ጥያቄ የለም</td></tr>";
+}
+$("reset-rows").onclick = async (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  await call(sb.rpc("admin_resolve_reset_request", { p_request_id: b.dataset.id, p_approve: b.dataset.ok === "1" }));
+  toast("ተፈጽሟል"); loadResets();
+};
+
+// Questions -------------------------------------------------------------
+async function loadQuestions() {
+  const rows = await call(sb.from("questions").select("*").eq("status", "pending").order("created_at"));
+  $("q-list").innerHTML = rows.map((q) => `<div style="border-bottom:1px solid var(--border);padding:8px 0">
+    <strong>${esc(q.question)}</strong> <small>${esc(q.asker_name ?? "")}</small>
+    <textarea rows="3" id="ans-${esc(q.id)}" placeholder="መልስ (በመምህር የተጻፈ)"></textarea>
+    <input id="by-${esc(q.id)}" placeholder="የመለሰው መምህር">
+    <button data-id="${esc(q.id)}" data-act="approve">መልሱን አትም</button>
+    <button class="danger" data-id="${esc(q.id)}" data-act="reject">ውድቅ</button></div>`).join("") || "ምንም አዲስ ጥያቄ የለም";
+}
+$("q-list").onclick = async (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const id = b.dataset.id;
+  if (b.dataset.act === "approve") {
+    const answer = $("ans-" + id).value.trim();
+    if (!answer) { toast("መልስ ያስገቡ"); return; }
+    await call(sb.from("questions").update({ status: "approved", answer, answered_by: $("by-" + id).value || null, answered_at: new Date().toISOString() }).eq("id", id));
+  } else {
+    await call(sb.from("questions").update({ status: "rejected" }).eq("id", id));
+  }
+  toast("ተፈጽሟል"); loadQuestions();
+};
+
+// Notices ---------------------------------------------------------------
+async function loadNotices() {
+  const rows = await call(sb.from("notices").select("*").order("created_at", { ascending: false }).limit(50));
+  $("n-rows").innerHTML = rows.map((n) => `<tr><td><strong>${esc(n.title)}</strong><br>${esc(n.body)}</td>
+    <td>${n.is_published ? "✔" : "—"}</td><td><button class="secondary" data-id="${esc(n.id)}" data-pub="${n.is_published ? 0 : 1}">${n.is_published ? "ደብቅ" : "አትም"}</button></td></tr>`).join("");
+}
+$("n-create").onclick = async () => {
+  await call(sb.from("notices").insert({ title: $("n-title").value, body: $("n-body").value, link_url: $("n-link").value || null, is_published: true, published_at: new Date().toISOString() }));
+  toast("ታትሟል"); loadNotices();
+};
+$("n-rows").onclick = async (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const pub = b.dataset.pub === "1";
+  await call(sb.from("notices").update({ is_published: pub, published_at: pub ? new Date().toISOString() : null }).eq("id", b.dataset.id));
+  loadNotices();
+};
+
+// Content packs ---------------------------------------------------------
+$("p-file-btn").onclick = () => $("p-file").click();
+$("p-file").onchange = async () => {
+  const file = $("p-file").files[0]; if (!file) return;
+  const buf = await file.arrayBuffer();
+  const sha = [...new Uint8Array(await crypto.subtle.digest("SHA-256", buf))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const path = `packs/v${$("p-version").value || Date.now()}-${sha.slice(0, 8)}.db`;
+  await call(sb.storage.from("content-packs").upload(path, file, { upsert: false, contentType: "application/octet-stream" }));
+  $("p-url").value = sb.storage.from("content-packs").getPublicUrl(path).data.publicUrl;
+  $("p-sha").value = sha; $("p-size").value = file.size;
+  toast("ተሰቅሏል");
+};
+async function loadPacks() {
+  const rows = await call(sb.from("content_packs").select("*").order("version", { ascending: false }));
+  $("p-rows").innerHTML = rows.map((p) => `<tr><td>v${esc(p.version)}</td><td>${esc(p.title)}</td><td><small>${esc(p.sha256.slice(0, 12))}…</small></td><td>${p.is_published ? "✔" : "—"}</td></tr>`).join("");
+}
+$("p-create").onclick = async () => {
+  await call(sb.from("content_packs").insert({
+    version: Number($("p-version").value), title: $("p-title").value || `Content v${$("p-version").value}`,
+    download_url: $("p-url").value, sha256: $("p-sha").value.trim().toLowerCase(),
+    size_bytes: $("p-size").value ? Number($("p-size").value) : null,
+    min_app_build: Number($("p-minbuild").value || 1), is_published: true,
+  }));
+  toast("ታትሟል"); loadPacks();
+};
+</script>
+</body>
+</html>

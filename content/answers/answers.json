@@ -1,0 +1,13 @@
+{"_comment": "SAMPLE Q&A. Every answer must be reviewed by clergy/teachers before release; no AI-generated answers.",
+ "categories": [{"id": "fasting", "title": "ጾም"}, {"id": "saints", "title": "ቅዱሳን"}, {"id": "worship", "title": "ሥርዓተ አምልኮ"}],
+ "answers": [
+  {"id": "why-fast", "category": "fasting", "question": "ለምን እንጾማለን?", "review_status": "sample",
+   "answer": "ጾም ሥጋን ለነፍስ የምናስገዛበት፣ ለንስሐና ለጸሎት የምንዘጋጅበት ሥርዓት ነው። ጌታችንም ራሱ አርባ ቀን ጾሞ አርአያ ሆኖናል (ማቴ 4፥2)።",
+   "references": ["ማቴ 4፥2", "ኢዩ 2፥12"]},
+  {"id": "intercession", "category": "saints", "question": "የቅዱሳን ምልጃ ለምን?", "review_status": "sample",
+   "answer": "«የጻድቅ ሰው ጸሎት በሥራዋ እጅግ ኃይል ታደርጋለች» (ያዕ 5፥16)። ቅዱሳን በእግዚአብሔር ፊት ስለ እኛ ይማልዳሉ።",
+   "references": ["ያዕ 5፥16"]},
+  {"id": "sign-of-cross", "category": "worship", "question": "በትእምርተ መስቀል ለምን እናማትባለን?", "review_status": "sample",
+   "answer": "«የመስቀሉ ቃል ... ለእኛ ለምንድን ግን የእግዚአብሔር ኃይል ነው» (፩ቆሮ 1፥18)። በመስቀል ምልክት የሥላሴን ስም እንጠራለን።",
+   "references": ["፩ቆሮ 1፥18"]}
+ ]}

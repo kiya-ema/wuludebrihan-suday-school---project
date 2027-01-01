@@ -1,0 +1,6 @@
+{"_comment": "SAMPLE daily readings. The editorial team must replace these with the reviewed Gitsawe for every day. month/day use the Ethiopian calendar.",
+ "readings": [
+  {"month": 1, "day": 17, "title": "በዓለ መስቀል", "pauline": "፩ቆሮ 1፥18-25", "catholic": "፩ጴጥ 2፥21-25", "acts": "ሐዋ 2፥22-28", "misbak": "መዝ 59፥4", "gospel": "ዮሐ 3፥13-21", "review_status": "sample"},
+  {"month": 4, "day": 29, "title": "በዓለ ልደት", "pauline": "ዕብ 1፥1-14", "catholic": "፩ዮሐ 4፥9-16", "acts": "ሐዋ 7፥44-50", "misbak": "መዝ 131፥6", "gospel": "ሉቃ 2፥1-20", "review_status": "sample"},
+  {"month": 5, "day": 11, "title": "በዓለ ጥምቀት", "pauline": "ቲቶ 2፥11-15", "catholic": "፩ዮሐ 5፥5-12", "acts": "ሐዋ 13፥23-33", "misbak": "መዝ 113፥3", "gospel": "ማቴ 3፥13-17", "review_status": "sample"}
+ ]}
