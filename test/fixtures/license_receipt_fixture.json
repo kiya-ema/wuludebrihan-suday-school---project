@@ -1,0 +1,15 @@
+{
+  "comment": "TEST-ONLY key pair. Never use in production.",
+  "public_key": "k8WrJBH5pOUPH60ViQt5kIOhPAjCZGklLm39Bc5bNDU=",
+  "device_id": "dev-fixture-0000000000000000000000",
+  "receipt": "eyJ2IjoxLCJsaWQiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJkaWQiOiJkZXYtZml4dHVyZS0wMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwic3QiOiJwYWlkIiwiaWF0IjoxNzk4NzYxNjAwLCJleHAiOjE3OTkzNjY0MDB9.S9_2BdRYLndvmiH5q_4-JR8iGkAmQ4M0XdLNvgPS7zORIEwMl11zmAUscPIXp_f2Ntjyjrnb6ElJaayDru6nDw",
+  "payload": {
+    "v": 1,
+    "lid": "00000000-0000-4000-8000-000000000001",
+    "did": "dev-fixture-0000000000000000000000",
+    "st": "paid",
+    "iat": 1798761600,
+    "exp": 1799366400
+  },
+  "public_key_url_safe_example": "k8WrJBH5pOUPH60ViQt5kIOhPAjCZGklLm39Bc5bNDU"
+}

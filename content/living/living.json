@@ -1,0 +1,14 @@
+{"_comment": "Daily verses rotate by day-of-year. Modules are grouped by category.",
+ "daily_verses": [
+  {"ref": "መዝ 23፥1", "text": "እግዚአብሔር እረኛዬ ነው፤ የሚያሳጣኝም የለም።"},
+  {"ref": "ዮሐ 1፥5", "text": "ብርሃንም በጨለማ ይበራል፤ ጨለማም አላሸነፈውም።"},
+  {"ref": "ማቴ 5፥14", "text": "እናንተ የዓለም ብርሃን ናችሁ።"}
+ ],
+ "modules": [
+  {"id": "prayer-daily", "category": "ጸሎት", "title": "የዕለት ጸሎት ልምምድ", "review_status": "sample",
+   "body": "## ጠዋት\nቀኑን በአባታችን ሆይ እና በውዳሴ ማርያም ጀምር።\n\n## ማታ\nቀኑን በምስጋና ጨርስ።"},
+  {"id": "fasting-guide", "category": "ጾም", "title": "የጾም ሥርዓት", "review_status": "sample",
+   "body": "## ረቡዕና ዓርብ\nየዘወትር ጾም ቀናት ናቸው።"},
+  {"id": "family", "category": "ቤተሰብ", "title": "ክርስቲያናዊ ቤተሰብ", "review_status": "sample",
+   "body": "## ፍቅርና መከባበር\nቤተሰብ የመጀመሪያው ትምህርት ቤት ነው።"}
+ ]}

@@ -1,0 +1,16 @@
+{"_comment": "SAMPLE entries for pipeline testing only. Replace with the Sunday school's reviewed mezmur collection.",
+ "mezmur": [
+  {"id": "meskel-001", "title": "መስቀል ብርሃን ነው (ናሙና)", "season": "meskel", "tags": ["መስቀል", "ደመራ"], "review_status": "sample",
+   "lyrics": "መስቀል ብርሃን ነው ለዓለሙ ሁሉ\nበመስቀሉ ድነናል ኑ እናመስግን\n\nደመራው በራ ሰማይ አበራ\nየክርስቶስ መስቀል ተገለጠ"},
+  {"id": "genna-001", "title": "ዛሬ ተወለደ (ናሙና)", "season": "genna", "tags": ["ልደት", "ቤተ ልሔም"], "review_status": "sample",
+   "lyrics": "ዛሬ ተወለደ መድኃኒታችን\nበቤተ ልሔም በግርግም\n\nመላእክት ዘመሩ ክብር በአርያም\nሰላምም በምድር ይሁን"},
+  {"id": "timkat-001", "title": "በዮርዳኖስ (ናሙና)", "season": "timkat", "tags": ["ጥምቀት", "ዮርዳኖስ"], "review_status": "sample",
+   "lyrics": "በዮርዳኖስ ተጠመቀ\nሥላሴ ተገለጠ\n\nአብ በደመና መንፈስ ቅዱስ በርግብ\nወልድ በማየ ዮርዳኖስ"},
+  {"id": "abiy-tsom-001", "title": "ጾም ጸሎት (ናሙና)", "season": "abiy_tsom", "tags": ["ጾም", "ንስሐ"], "review_status": "sample",
+   "lyrics": "በጾም በጸሎት እንቅረብ\nንስሐ ገብተን እንመለስ"},
+  {"id": "tinsae-001", "title": "ክርስቶስ ተንሥአ (ናሙና)", "season": "tinsae", "tags": ["ትንሣኤ", "ፋሲካ"], "review_status": "sample",
+   "audio_url": null,
+   "lyrics": "ክርስቶስ ተንሥአ እምነ ሙታን\nበዐቢይ ኃይል ወሥልጣን"},
+  {"id": "saints-001", "title": "ቅዱስ ሚካኤል (ናሙና)", "season": "saints", "tags": ["ሚካኤል", "መላእክት"], "review_status": "sample",
+   "lyrics": "ሊቀ መላእክት ቅዱስ ሚካኤል\nለምነልን ከአምላክ ዘንድ"}
+ ]}

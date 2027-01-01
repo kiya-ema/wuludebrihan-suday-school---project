@@ -1,0 +1,59 @@
+name: wuludebrihan
+description: "ውሉደ ብርሃን (Wuludebrihan) Sunday School — offline Orthodox Sunday school library."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+
+  supabase_flutter: ^2.18.5
+  chapasdk: ^0.0.8+1
+  flutter_secure_storage: ^9.2.4
+  sqflite: ^2.4.2
+  path: ^1.9.0
+  path_provider: ^2.1.5
+  just_audio: ^0.10.5
+  http: ^1.5.0
+  cryptography: ^2.7.0
+  crypto: ^3.0.6
+  uuid: ^4.5.1
+  url_launcher: ^6.3.2
+  provider: ^6.1.5
+  android_id: ^0.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.3.6
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/db/
+  fonts:
+    - family: NotoSansEthiopic
+      fonts:
+        - asset: assets/fonts/NotoSansEthiopic-Regular.ttf
+        - asset: assets/fonts/NotoSansEthiopic-Bold.ttf
+          weight: 700
+    - family: AbyssinicaSIL
+      fonts:
+        - asset: assets/fonts/AbyssinicaSIL-Regular.ttf
+
+# Host-side DB tests (sqflite_common_ffi) use the OS SQLite on Linux, which —
+# like Android's built-in SQLite used by the app — ships FTS4. The bundled
+# package:sqlite3 binary only enables FTS5. CI installs libsqlite3-dev.
+hooks:
+  user_defines:
+    sqlite3:
+      source:
+        linux: system
+        default: sqlite3

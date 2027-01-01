@@ -1,0 +1,17 @@
+{"_comment": "Nested topics (parent_id) with lessons. Lesson bodies use a tiny Markdown subset: '## heading', '- bullet', blank-line paragraphs.",
+ "topics": [
+  {"id": "mysteries", "title": "አምስቱ አዕማደ ምሥጢራት", "sort": 1},
+  {"id": "sacraments", "title": "ሰባቱ ምሥጢራተ ቤተ ክርስቲያን", "sort": 2},
+  {"id": "prayer", "title": "ጸሎትና ሥርዓተ አምልኮ", "sort": 3},
+  {"id": "prayer-hours", "title": "የጸሎት ሰዓታት", "parent_id": "prayer", "sort": 1}
+ ],
+ "lessons": [
+  {"id": "mysteries-overview", "topic_id": "mysteries", "title": "አዕማደ ምሥጢራት ምንድን ናቸው?", "sort": 1, "review_status": "sample",
+   "body": "## መግቢያ\nአዕማደ ምሥጢራት የሃይማኖታችን መሠረቶች ናቸው።\n\n## አምስቱ\n- ምሥጢረ ሥላሴ\n- ምሥጢረ ሥጋዌ\n- ምሥጢረ ጥምቀት\n- ምሥጢረ ቍርባን\n- ምሥጢረ ትንሣኤ ሙታን"},
+  {"id": "trinity", "topic_id": "mysteries", "title": "ምሥጢረ ሥላሴ", "sort": 2, "review_status": "sample",
+   "body": "## ትምህርት\nእግዚአብሔር በስም፣ በአካል፣ በግብር ሦስት፤ በባሕርይ፣ በህልውና፣ በመለኮት አንድ ነው።"},
+  {"id": "sacraments-overview", "topic_id": "sacraments", "title": "ሰባቱ ምሥጢራት", "sort": 1, "review_status": "sample",
+   "body": "## ዝርዝር\n- ምሥጢረ ጥምቀት\n- ምሥጢረ ሜሮን\n- ምሥጢረ ቍርባን\n- ምሥጢረ ንስሐ\n- ምሥጢረ ክህነት\n- ምሥጢረ ተክሊል\n- ምሥጢረ ቀንዲል"},
+  {"id": "seven-hours", "topic_id": "prayer-hours", "title": "ሰባቱ የጸሎት ጊዜያት", "sort": 1, "review_status": "sample",
+   "body": "## መግቢያ\nቅዱስ ዳዊት «ስለ ጽድቅህ ፍርድ በቀን ሰባት ጊዜ አመሰግንሃለሁ» እንዳለ (መዝ 119፥164) ክርስቲያን በቀን ሰባት ጊዜ ይጸልያል።"}
+ ]}

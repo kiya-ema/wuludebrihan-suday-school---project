@@ -1,0 +1,8 @@
+# Copy to android/key.properties (gitignored) — or, with no local machine, base64
+# this file's filled-in contents into the ANDROID_KEY_PROPERTIES_B64 GitHub secret.
+# storeFile is resolved relative to the android/ directory; CI decodes
+# ANDROID_KEYSTORE_BASE64 to android/upload-keystore.jks.
+storePassword=CHANGE_ME
+keyPassword=CHANGE_ME
+keyAlias=upload
+storeFile=upload-keystore.jks

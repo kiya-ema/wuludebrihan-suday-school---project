@@ -1,0 +1,6 @@
+{
+  "content_version": 1,
+  "schema_version": 1,
+  "title": "ውሉደ ብርሃን seed content",
+  "_comment": "Bump content_version whenever reviewed content changes. Entries with review_status 'sample' are placeholders for the editorial team and are rejected by `build_db.py --require-reviewed`."
+}

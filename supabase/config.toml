@@ -1,0 +1,18 @@
+# Used only by the optional `deploy-supabase.yml` GitHub Actions workflow
+# (Supabase CLI running in the cloud). Dashboard deployments must set the
+# same "Verify JWT" toggles by hand — see docs/SUPABASE_SETUP.md.
+project_id = "wuludebrihan"
+
+[functions.activate]
+verify_jwt = true
+
+[functions.create-order]
+verify_jwt = true
+
+[functions.verify-payment]
+verify_jwt = true
+
+# Chapa calls this without a Supabase JWT; it is protected by the Chapa
+# webhook HMAC signature and by re-verifying every transaction with Chapa.
+[functions.chapa-webhook]
+verify_jwt = false

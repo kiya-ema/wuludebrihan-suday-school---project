@@ -1,0 +1,653 @@
+{
+ "_comment": "81-book Orthodox Tewahedo canon (narrower canon: 54 Old + 27 New Testament), ordered per EOTC 'Faith, Order of Worship and Ecumenical Relations' (1995). chapter_count null = set by the editorial team when the reviewed text is imported.",
+ "books": [
+  {
+   "id": "GEN",
+   "order": 1,
+   "testament": "old",
+   "name_am": "ኦሪት ዘፍጥረት",
+   "name_en": "Genesis",
+   "chapter_count": 50
+  },
+  {
+   "id": "EXO",
+   "order": 2,
+   "testament": "old",
+   "name_am": "ኦሪት ዘጸአት",
+   "name_en": "Exodus",
+   "chapter_count": 40
+  },
+  {
+   "id": "LEV",
+   "order": 3,
+   "testament": "old",
+   "name_am": "ኦሪት ዘሌዋውያን",
+   "name_en": "Leviticus",
+   "chapter_count": 27
+  },
+  {
+   "id": "NUM",
+   "order": 4,
+   "testament": "old",
+   "name_am": "ኦሪት ዘኍልቍ",
+   "name_en": "Numbers",
+   "chapter_count": 36
+  },
+  {
+   "id": "DEU",
+   "order": 5,
+   "testament": "old",
+   "name_am": "ኦሪት ዘዳግም",
+   "name_en": "Deuteronomy",
+   "chapter_count": 34
+  },
+  {
+   "id": "JOS",
+   "order": 6,
+   "testament": "old",
+   "name_am": "መጽሐፈ ኢያሱ",
+   "name_en": "Joshua",
+   "chapter_count": 24
+  },
+  {
+   "id": "JDG",
+   "order": 7,
+   "testament": "old",
+   "name_am": "መጽሐፈ መሳፍንት",
+   "name_en": "Judges",
+   "chapter_count": 21
+  },
+  {
+   "id": "RUT",
+   "order": 8,
+   "testament": "old",
+   "name_am": "መጽሐፈ ሩት",
+   "name_en": "Ruth",
+   "chapter_count": 4
+  },
+  {
+   "id": "1SA",
+   "order": 9,
+   "testament": "old",
+   "name_am": "መጽሐፈ ሳሙኤል ቀዳማዊ",
+   "name_en": "1 Samuel",
+   "chapter_count": 31
+  },
+  {
+   "id": "2SA",
+   "order": 10,
+   "testament": "old",
+   "name_am": "መጽሐፈ ሳሙኤል ካልዕ",
+   "name_en": "2 Samuel",
+   "chapter_count": 24
+  },
+  {
+   "id": "1KI",
+   "order": 11,
+   "testament": "old",
+   "name_am": "መጽሐፈ ነገሥት ቀዳማዊ",
+   "name_en": "1 Kings",
+   "chapter_count": 22
+  },
+  {
+   "id": "2KI",
+   "order": 12,
+   "testament": "old",
+   "name_am": "መጽሐፈ ነገሥት ካልዕ",
+   "name_en": "2 Kings",
+   "chapter_count": 25
+  },
+  {
+   "id": "1CH",
+   "order": 13,
+   "testament": "old",
+   "name_am": "መጽሐፈ ዜና መዋዕል ቀዳማዊ",
+   "name_en": "1 Chronicles",
+   "chapter_count": 29
+  },
+  {
+   "id": "2CH",
+   "order": 14,
+   "testament": "old",
+   "name_am": "መጽሐፈ ዜና መዋዕል ካልዕ",
+   "name_en": "2 Chronicles",
+   "chapter_count": 36
+  },
+  {
+   "id": "JUB",
+   "order": 15,
+   "testament": "old",
+   "name_am": "መጽሐፈ ኩፋሌ",
+   "name_en": "Jubilees",
+   "chapter_count": null
+  },
+  {
+   "id": "ENO",
+   "order": 16,
+   "testament": "old",
+   "name_am": "መጽሐፈ ሄኖክ",
+   "name_en": "Enoch",
+   "chapter_count": null
+  },
+  {
+   "id": "EZR",
+   "order": 17,
+   "testament": "old",
+   "name_am": "መጽሐፈ ዕዝራ",
+   "name_en": "1 Ezra",
+   "chapter_count": 10
+  },
+  {
+   "id": "NEH",
+   "order": 18,
+   "testament": "old",
+   "name_am": "መጽሐፈ ነህምያ",
+   "name_en": "Nehemiah",
+   "chapter_count": 13
+  },
+  {
+   "id": "1ES",
+   "order": 19,
+   "testament": "old",
+   "name_am": "ዕዝራ ካልዕ",
+   "name_en": "3 Ezra (Greek Esdras)",
+   "chapter_count": null
+  },
+  {
+   "id": "2ES",
+   "order": 20,
+   "testament": "old",
+   "name_am": "ዕዝራ ሱቱኤል",
+   "name_en": "Ezra Sutuel (4 Ezra)",
+   "chapter_count": null
+  },
+  {
+   "id": "TOB",
+   "order": 21,
+   "testament": "old",
+   "name_am": "መጽሐፈ ጦቢት",
+   "name_en": "Tobit",
+   "chapter_count": 14
+  },
+  {
+   "id": "JDT",
+   "order": 22,
+   "testament": "old",
+   "name_am": "መጽሐፈ ዮዲት",
+   "name_en": "Judith",
+   "chapter_count": 16
+  },
+  {
+   "id": "EST",
+   "order": 23,
+   "testament": "old",
+   "name_am": "መጽሐፈ አስቴር",
+   "name_en": "Esther",
+   "chapter_count": 10
+  },
+  {
+   "id": "1MQ",
+   "order": 24,
+   "testament": "old",
+   "name_am": "መጽሐፈ መቃብያን ቀዳማዊ",
+   "name_en": "1 Meqabyan",
+   "chapter_count": null
+  },
+  {
+   "id": "2MQ",
+   "order": 25,
+   "testament": "old",
+   "name_am": "መጽሐፈ መቃብያን ካልዕ",
+   "name_en": "2 Meqabyan",
+   "chapter_count": null
+  },
+  {
+   "id": "3MQ",
+   "order": 26,
+   "testament": "old",
+   "name_am": "መጽሐፈ መቃብያን ሣልስ",
+   "name_en": "3 Meqabyan",
+   "chapter_count": null
+  },
+  {
+   "id": "JOB",
+   "order": 27,
+   "testament": "old",
+   "name_am": "መጽሐፈ ኢዮብ",
+   "name_en": "Job",
+   "chapter_count": 42
+  },
+  {
+   "id": "PSA",
+   "order": 28,
+   "testament": "old",
+   "name_am": "መዝሙረ ዳዊት",
+   "name_en": "Psalms",
+   "chapter_count": 151
+  },
+  {
+   "id": "PRO",
+   "order": 29,
+   "testament": "old",
+   "name_am": "መጽሐፈ ምሳሌ",
+   "name_en": "Proverbs (Messale, ch. 1–24)",
+   "chapter_count": null
+  },
+  {
+   "id": "TGS",
+   "order": 30,
+   "testament": "old",
+   "name_am": "መጽሐፈ ተግሣጽ",
+   "name_en": "Tegsats (Proverbs ch. 25–31)",
+   "chapter_count": null
+  },
+  {
+   "id": "WIS",
+   "order": 31,
+   "testament": "old",
+   "name_am": "መጽሐፈ ጥበብ",
+   "name_en": "Wisdom of Solomon",
+   "chapter_count": null
+  },
+  {
+   "id": "ECC",
+   "order": 32,
+   "testament": "old",
+   "name_am": "መጽሐፈ መክብብ",
+   "name_en": "Ecclesiastes",
+   "chapter_count": 12
+  },
+  {
+   "id": "SNG",
+   "order": 33,
+   "testament": "old",
+   "name_am": "መኃልየ መኃልይ ዘሰሎሞን",
+   "name_en": "Song of Songs",
+   "chapter_count": 8
+  },
+  {
+   "id": "SIR",
+   "order": 34,
+   "testament": "old",
+   "name_am": "መጽሐፈ ሲራክ",
+   "name_en": "Sirach",
+   "chapter_count": null
+  },
+  {
+   "id": "ISA",
+   "order": 35,
+   "testament": "old",
+   "name_am": "ትንቢተ ኢሳይያስ",
+   "name_en": "Isaiah",
+   "chapter_count": 66
+  },
+  {
+   "id": "JER",
+   "order": 36,
+   "testament": "old",
+   "name_am": "ትንቢተ ኤርምያስ",
+   "name_en": "Jeremiah",
+   "chapter_count": 52
+  },
+  {
+   "id": "BAR",
+   "order": 37,
+   "testament": "old",
+   "name_am": "መጽሐፈ ባሮክ",
+   "name_en": "Baruch",
+   "chapter_count": null
+  },
+  {
+   "id": "LAM",
+   "order": 38,
+   "testament": "old",
+   "name_am": "ሰቆቃወ ኤርምያስ",
+   "name_en": "Lamentations",
+   "chapter_count": 5
+  },
+  {
+   "id": "LJE",
+   "order": 39,
+   "testament": "old",
+   "name_am": "ተረፈ ኤርምያስ",
+   "name_en": "Letter of Jeremiah",
+   "chapter_count": null
+  },
+  {
+   "id": "4BA",
+   "order": 40,
+   "testament": "old",
+   "name_am": "ተረፈ ባሮክ",
+   "name_en": "4 Baruch (Paralipomena of Jeremiah)",
+   "chapter_count": null
+  },
+  {
+   "id": "EZK",
+   "order": 41,
+   "testament": "old",
+   "name_am": "ትንቢተ ሕዝቅኤል",
+   "name_en": "Ezekiel",
+   "chapter_count": 48
+  },
+  {
+   "id": "DAN",
+   "order": 42,
+   "testament": "old",
+   "name_am": "ትንቢተ ዳንኤል",
+   "name_en": "Daniel",
+   "chapter_count": null
+  },
+  {
+   "id": "HOS",
+   "order": 43,
+   "testament": "old",
+   "name_am": "ትንቢተ ሆሴዕ",
+   "name_en": "Hosea",
+   "chapter_count": 14
+  },
+  {
+   "id": "AMO",
+   "order": 44,
+   "testament": "old",
+   "name_am": "ትንቢተ አሞጽ",
+   "name_en": "Amos",
+   "chapter_count": 9
+  },
+  {
+   "id": "MIC",
+   "order": 45,
+   "testament": "old",
+   "name_am": "ትንቢተ ሚክያስ",
+   "name_en": "Micah",
+   "chapter_count": 7
+  },
+  {
+   "id": "JOL",
+   "order": 46,
+   "testament": "old",
+   "name_am": "ትንቢተ ኢዩኤል",
+   "name_en": "Joel",
+   "chapter_count": null
+  },
+  {
+   "id": "OBA",
+   "order": 47,
+   "testament": "old",
+   "name_am": "ትንቢተ አብድዩ",
+   "name_en": "Obadiah",
+   "chapter_count": 1
+  },
+  {
+   "id": "JON",
+   "order": 48,
+   "testament": "old",
+   "name_am": "ትንቢተ ዮናስ",
+   "name_en": "Jonah",
+   "chapter_count": 4
+  },
+  {
+   "id": "NAM",
+   "order": 49,
+   "testament": "old",
+   "name_am": "ትንቢተ ናሆም",
+   "name_en": "Nahum",
+   "chapter_count": 3
+  },
+  {
+   "id": "HAB",
+   "order": 50,
+   "testament": "old",
+   "name_am": "ትንቢተ ዕንባቆም",
+   "name_en": "Habakkuk",
+   "chapter_count": 3
+  },
+  {
+   "id": "ZEP",
+   "order": 51,
+   "testament": "old",
+   "name_am": "ትንቢተ ሶፎንያስ",
+   "name_en": "Zephaniah",
+   "chapter_count": 3
+  },
+  {
+   "id": "HAG",
+   "order": 52,
+   "testament": "old",
+   "name_am": "ትንቢተ ሐጌ",
+   "name_en": "Haggai",
+   "chapter_count": 2
+  },
+  {
+   "id": "ZEC",
+   "order": 53,
+   "testament": "old",
+   "name_am": "ትንቢተ ዘካርያስ",
+   "name_en": "Zechariah",
+   "chapter_count": 14
+  },
+  {
+   "id": "MAL",
+   "order": 54,
+   "testament": "old",
+   "name_am": "ትንቢተ ሚልክያስ",
+   "name_en": "Malachi",
+   "chapter_count": null
+  },
+  {
+   "id": "MAT",
+   "order": 55,
+   "testament": "new",
+   "name_am": "ወንጌል ዘማቴዎስ",
+   "name_en": "Matthew",
+   "chapter_count": 28
+  },
+  {
+   "id": "MRK",
+   "order": 56,
+   "testament": "new",
+   "name_am": "ወንጌል ዘማርቆስ",
+   "name_en": "Mark",
+   "chapter_count": 16
+  },
+  {
+   "id": "LUK",
+   "order": 57,
+   "testament": "new",
+   "name_am": "ወንጌል ዘሉቃስ",
+   "name_en": "Luke",
+   "chapter_count": 24
+  },
+  {
+   "id": "JHN",
+   "order": 58,
+   "testament": "new",
+   "name_am": "ወንጌል ዘዮሐንስ",
+   "name_en": "John",
+   "chapter_count": 21
+  },
+  {
+   "id": "ACT",
+   "order": 59,
+   "testament": "new",
+   "name_am": "የሐዋርያት ሥራ",
+   "name_en": "Acts",
+   "chapter_count": 28
+  },
+  {
+   "id": "ROM",
+   "order": 60,
+   "testament": "new",
+   "name_am": "ወደ ሮሜ ሰዎች",
+   "name_en": "Romans",
+   "chapter_count": 16
+  },
+  {
+   "id": "1CO",
+   "order": 61,
+   "testament": "new",
+   "name_am": "፩ኛ ወደ ቆሮንቶስ ሰዎች",
+   "name_en": "1 Corinthians",
+   "chapter_count": 16
+  },
+  {
+   "id": "2CO",
+   "order": 62,
+   "testament": "new",
+   "name_am": "፪ኛ ወደ ቆሮንቶስ ሰዎች",
+   "name_en": "2 Corinthians",
+   "chapter_count": 13
+  },
+  {
+   "id": "GAL",
+   "order": 63,
+   "testament": "new",
+   "name_am": "ወደ ገላትያ ሰዎች",
+   "name_en": "Galatians",
+   "chapter_count": 6
+  },
+  {
+   "id": "EPH",
+   "order": 64,
+   "testament": "new",
+   "name_am": "ወደ ኤፌሶን ሰዎች",
+   "name_en": "Ephesians",
+   "chapter_count": 6
+  },
+  {
+   "id": "PHP",
+   "order": 65,
+   "testament": "new",
+   "name_am": "ወደ ፊልጵስዩስ ሰዎች",
+   "name_en": "Philippians",
+   "chapter_count": 4
+  },
+  {
+   "id": "COL",
+   "order": 66,
+   "testament": "new",
+   "name_am": "ወደ ቈላስይስ ሰዎች",
+   "name_en": "Colossians",
+   "chapter_count": 4
+  },
+  {
+   "id": "1TH",
+   "order": 67,
+   "testament": "new",
+   "name_am": "፩ኛ ወደ ተሰሎንቄ ሰዎች",
+   "name_en": "1 Thessalonians",
+   "chapter_count": 5
+  },
+  {
+   "id": "2TH",
+   "order": 68,
+   "testament": "new",
+   "name_am": "፪ኛ ወደ ተሰሎንቄ ሰዎች",
+   "name_en": "2 Thessalonians",
+   "chapter_count": 3
+  },
+  {
+   "id": "1TI",
+   "order": 69,
+   "testament": "new",
+   "name_am": "፩ኛ ወደ ጢሞቴዎስ",
+   "name_en": "1 Timothy",
+   "chapter_count": 6
+  },
+  {
+   "id": "2TI",
+   "order": 70,
+   "testament": "new",
+   "name_am": "፪ኛ ወደ ጢሞቴዎስ",
+   "name_en": "2 Timothy",
+   "chapter_count": 4
+  },
+  {
+   "id": "TIT",
+   "order": 71,
+   "testament": "new",
+   "name_am": "ወደ ቲቶ",
+   "name_en": "Titus",
+   "chapter_count": 3
+  },
+  {
+   "id": "PHM",
+   "order": 72,
+   "testament": "new",
+   "name_am": "ወደ ፊልሞና",
+   "name_en": "Philemon",
+   "chapter_count": 1
+  },
+  {
+   "id": "HEB",
+   "order": 73,
+   "testament": "new",
+   "name_am": "ወደ ዕብራውያን",
+   "name_en": "Hebrews",
+   "chapter_count": 13
+  },
+  {
+   "id": "1PE",
+   "order": 74,
+   "testament": "new",
+   "name_am": "፩ኛ የጴጥሮስ መልእክት",
+   "name_en": "1 Peter",
+   "chapter_count": 5
+  },
+  {
+   "id": "2PE",
+   "order": 75,
+   "testament": "new",
+   "name_am": "፪ኛ የጴጥሮስ መልእክት",
+   "name_en": "2 Peter",
+   "chapter_count": 3
+  },
+  {
+   "id": "1JN",
+   "order": 76,
+   "testament": "new",
+   "name_am": "፩ኛ የዮሐንስ መልእክት",
+   "name_en": "1 John",
+   "chapter_count": 5
+  },
+  {
+   "id": "2JN",
+   "order": 77,
+   "testament": "new",
+   "name_am": "፪ኛ የዮሐንስ መልእክት",
+   "name_en": "2 John",
+   "chapter_count": 1
+  },
+  {
+   "id": "3JN",
+   "order": 78,
+   "testament": "new",
+   "name_am": "፫ኛ የዮሐንስ መልእክት",
+   "name_en": "3 John",
+   "chapter_count": 1
+  },
+  {
+   "id": "JAS",
+   "order": 79,
+   "testament": "new",
+   "name_am": "የያዕቆብ መልእክት",
+   "name_en": "James",
+   "chapter_count": 5
+  },
+  {
+   "id": "JUD",
+   "order": 80,
+   "testament": "new",
+   "name_am": "የይሁዳ መልእክት",
+   "name_en": "Jude",
+   "chapter_count": 1
+  },
+  {
+   "id": "REV",
+   "order": 81,
+   "testament": "new",
+   "name_am": "የዮሐንስ ራእይ",
+   "name_en": "Revelation",
+   "chapter_count": 22
+  }
+ ]
+}
