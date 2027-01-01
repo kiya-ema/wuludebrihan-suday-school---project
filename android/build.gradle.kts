@@ -15,6 +15,14 @@ subprojects {
     val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
+// Some transitive plugins (e.g. fluttertoast via chapasdk) still compile
+// against old SDKs that their AndroidX deps reject; align them with the app.
+subprojects {
+    afterEvaluate {
+        (extensions.findByName("android") as? com.android.build.gradle.BaseExtension)
+            ?.compileSdkVersion(36)
+    }
+}
 subprojects {
     project.evaluationDependsOn(":app")
 }

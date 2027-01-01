@@ -60,3 +60,4 @@ assets/db/*.tmp
 build/
 __pycache__/
 .pytest_cache/
+android/.kotlin/
